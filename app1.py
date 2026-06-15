@@ -169,7 +169,7 @@ def dashboard(
             ],
 
             "time_range":
-            time_range,
+            time_range
             "roast":
              roast,
         }
@@ -291,9 +291,11 @@ def compare_room(
 # FRIEND LOGIN
 # ==========================
 
+
 @app.get("/join/{room_id}")
 def join_room(
-    room_id: str
+    room_id: str,
+    request: Request
 ):
 
     if room_id not in ROOMS:
@@ -305,9 +307,14 @@ def join_room(
 
     scope = "user-top-read"
 
+    base_url = str(
+        request.base_url
+    ).rstrip("/")
+
     callback_url = (
-        "http://127.0.0.1:8000/callback-friend"
+        f"{base_url}/callback-friend"
     )
+
     print(callback_url)
 
     auth_url = (
@@ -324,20 +331,21 @@ def join_room(
     )
 
 
-# ==========================
-# FRIEND CALLBACK
-# ==========================
-
 @app.get("/callback-friend")
 def callback_friend(
     code: str,
-    state: str
+    state: str,
+    request: Request
 ):
 
     global ROOMS
 
+    base_url = str(
+        request.base_url
+    ).rstrip("/")
+
     callback_url = (
-        "http://127.0.0.1:8000/callback-friend"
+        f"{base_url}/callback-friend"
     )
 
     token_url = (
@@ -364,6 +372,8 @@ def callback_friend(
             CLIENT_SECRET
         }
     )
+
+
 
     token_data = response.json()
 
