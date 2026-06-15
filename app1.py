@@ -127,53 +127,56 @@ def dashboard(
         )
     )
     roast = generate_roast(
-    user["artist_names"],
-    user["genres"],
-    user["diversity_score"]
+       user["artist_names"],
+       user["genres"],
+       user["diversity_score"]
 )
 
+
     return templates.TemplateResponse(
-        request=request,
-        name="index.html",
-        context={
+    request=request,
+    name="index.html",
+    context={
 
-            "name":
-            user["name"],
+        "name":
+        user["name"],
 
-            "top_artists":
-            user["top_artists"],
+        "top_artists":
+        user["top_artists"],
 
-            "top_tracks":
-            user["top_tracks"],
+        "top_tracks":
+        user["top_tracks"],
 
-            "top_genre":
-            user["top_genre"],
+        "top_genre":
+        user["top_genre"],
 
-            "favorite_artist":
-            user["favorite_artist"],
+        "favorite_artist":
+        user["favorite_artist"],
 
-            "diversity_score":
-            user[
-                "diversity_score"
-            ],
+        "diversity_score":
+        user[
+            "diversity_score"
+        ],
 
-            "avg_popularity":
-            75,
+        "avg_popularity":
+        75,
 
-            "personality_title":
-            personality["title"],
+        "personality_title":
+        personality["title"],
 
-            "personality_description":
-            personality[
-                "description"
-            ],
+        "personality_description":
+        personality[
+            "description"
+        ],
 
-            "time_range":
-            time_range
-            "roast":
-             roast,
-        }
-    )
+        "time_range":
+        time_range,
+
+        "roast":
+        roast
+    }
+)
+
 
 
 # ==========================
