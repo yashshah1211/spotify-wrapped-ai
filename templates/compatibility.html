@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        Music Compatibility
+    </title>
+
+    <style>
+
+        body {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f0c29,
+                    #302b63,
+                    #24243e
+                );
+
+            color: white;
+            font-family: Arial;
+            padding: 50px;
+        }
+
+        .container {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            backdrop-filter:
+                blur(18px);
+
+            border-radius:
+                35px;
+
+            padding: 50px;
+        }
+
+        h1 {
+
+            text-align: center;
+            font-size: 50px;
+        }
+
+        .score {
+
+            text-align: center;
+
+            font-size: 90px;
+
+            font-weight:
+                bold;
+
+            background:
+                linear-gradient(
+                    to right,
+                    #ff00ff,
+                    #00f2fe
+                );
+
+            -webkit-background-clip:
+                text;
+
+            -webkit-text-fill-color:
+                transparent;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            🎵 Music Twin Score
+        </h1>
+
+        <div class="score">
+            {{ score }}%
+        </div>
+
+        <h2 style="text-align:center;">
+            {{ user1 }}
+            ❤️
+            {{ user2 }}
+        </h2>
+
+        <h2 style="text-align:center;">
+            {{ twin_type }}
+        </h2>
+
+        <div class="section">
+
+            <h2>
+                🎤 Shared Artists
+            </h2>
+
+            <ul>
+                {% for artist in shared_artists %}
+                <li>
+                    {{ artist }}
+                </li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                🎵 Shared Songs
+            </h2>
+
+            <ul>
+                {% for song in shared_tracks %}
+                <li>
+                    {{ song }}
+                </li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                🔥 Shared Genres
+            </h2>
+
+            <ul>
+                {% for genre in shared_genres %}
+                <li>
+                    {{ genre }}
+                </li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

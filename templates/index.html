@@ -1,0 +1,667 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Spotify Wrapped
+    </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(29,185,84,0.15),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    rgba(124,58,237,0.15),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #0b0b0f,
+                    #111827,
+                    #161b22
+                );
+
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .hero {
+
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+
+            font-size: 58px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+
+            color: #bdbdbd;
+            font-size: 20px;
+        }
+
+        .glass-card {
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid rgba(
+                    255,255,255,0.08
+                );
+
+            backdrop-filter:
+                blur(18px);
+
+            border-radius:
+                30px;
+
+            padding:
+                35px;
+        }
+
+        .personality-card {
+
+            margin-top: 35px;
+        }
+
+        .personality-title {
+
+            font-size:
+                36px;
+
+            font-weight:
+                bold;
+
+            margin-bottom:
+                12px;
+        }
+
+        .personality-description {
+
+            color:
+                #d1d5db;
+
+            line-height:
+                1.8;
+
+            max-width:
+                850px;
+
+            margin:
+                auto;
+        }
+
+        .top-controls {
+
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+            margin:
+                45px 0;
+        }
+
+        .time-btn {
+
+            text-decoration:
+                none;
+
+            color: white;
+
+            padding:
+                14px 28px;
+
+            border-radius:
+                999px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            transition:
+                0.25s ease;
+        }
+
+        .time-btn:hover {
+
+            transform:
+                translateY(-2px);
+
+            background:
+                rgba(255,255,255,0.14);
+        }
+
+        .active {
+
+            background:
+                linear-gradient(
+                    to right,
+                    #1DB954,
+                    #4ade80
+                );
+
+            color: black;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(
+                        220px,
+                        1fr
+                    )
+                );
+
+            gap: 25px;
+
+            margin-bottom:
+                45px;
+        }
+
+        .stat-card {
+
+            transition:
+                0.25s ease;
+        }
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-6px);
+        }
+
+        .stat-label {
+
+            color:
+                #9ca3af;
+
+            margin-bottom:
+                10px;
+        }
+
+        .stat-value {
+
+            font-size:
+                30px;
+
+            font-weight:
+                bold;
+        }
+
+        .roast-card {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                60px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(124,58,237,0.22),
+                    rgba(29,185,84,0.12)
+                );
+        }
+
+        .roast-text {
+
+            font-size:
+                24px;
+
+            line-height:
+                1.8;
+
+            color:
+                #f3f4f6;
+
+            max-width:
+                850px;
+
+            margin:
+                auto;
+        }
+
+        .section-title {
+
+            font-size:
+                38px;
+
+            margin-bottom:
+                25px;
+
+            margin-top:
+                55px;
+        }
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(
+                        180px,
+                        1fr
+                    )
+                );
+
+            gap: 25px;
+        }
+
+        .music-card {
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid rgba(
+                    255,255,255,0.08
+                );
+
+            border-radius:
+                28px;
+
+            overflow:
+                hidden;
+
+            transition:
+                0.3s ease;
+        }
+
+        .music-card:hover {
+
+            transform:
+                translateY(-8px);
+        }
+
+        .music-card img {
+
+            width: 100%;
+            height: 180px;
+
+            object-fit:
+                cover;
+        }
+
+        .music-card-body {
+
+            padding:
+                18px;
+        }
+
+        .music-card h3 {
+
+            margin-bottom:
+                8px;
+        }
+
+        .music-card p {
+
+            color:
+                #c7c7c7;
+        }
+
+        .button-area {
+
+            text-align:
+                center;
+
+            margin-top:
+                70px;
+        }
+
+        .main-btn {
+
+            display:
+                inline-block;
+
+            text-decoration:
+                none;
+
+            color:
+                white;
+
+            font-weight:
+                bold;
+
+            padding:
+                18px 34px;
+
+            border-radius:
+                999px;
+
+            margin:
+                10px;
+
+            transition:
+                0.25s ease;
+        }
+
+        .main-btn:hover {
+
+            transform:
+                scale(1.04);
+        }
+
+        .green {
+
+            background:
+                linear-gradient(
+                    to right,
+                    #1DB954,
+                    #4ade80
+                );
+        }
+
+        .purple {
+
+            background:
+                linear-gradient(
+                    to right,
+                    #7c3aed,
+                    #a855f7
+                );
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>
+            🎵 Welcome back,
+            {{ name }}
+        </h1>
+
+        <p>
+            Your music identity
+            through Spotify
+        </p>
+
+        <div
+            class="
+                glass-card
+                personality-card
+            "
+        >
+
+            <div
+                class="
+                    personality-title
+                "
+            >
+                {{ personality_title }}
+            </div>
+
+            <div
+                class="
+                    personality-description
+                "
+            >
+                {{ personality_description }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="top-controls">
+
+        <a
+            href="/dashboard?time_range=short_term"
+            class="time-btn {% if time_range == 'short_term' %}active{% endif %}"
+        >
+            Last Month
+        </a>
+
+        <a
+            href="/dashboard?time_range=medium_term"
+            class="time-btn {% if time_range == 'medium_term' %}active{% endif %}"
+        >
+            Last 6 Months
+        </a>
+
+        <a
+            href="/dashboard?time_range=long_term"
+            class="time-btn {% if time_range == 'long_term' %}active{% endif %}"
+        >
+            All Time
+        </a>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div
+            class="
+                glass-card
+                stat-card
+            "
+        >
+            <div class="stat-label">
+                Top Genre
+            </div>
+
+            <div class="stat-value">
+                {{ top_genre }}
+            </div>
+        </div>
+
+        <div
+            class="
+                glass-card
+                stat-card
+            "
+        >
+            <div class="stat-label">
+                Favorite Artist
+            </div>
+
+            <div class="stat-value">
+                {{ favorite_artist }}
+            </div>
+        </div>
+
+        <div
+            class="
+                glass-card
+                stat-card
+            "
+        >
+            <div class="stat-label">
+                Diversity Score
+            </div>
+
+            <div class="stat-value">
+                {{ diversity_score }}
+            </div>
+        </div>
+
+        <div
+            class="
+                glass-card
+                stat-card
+            "
+        >
+            <div class="stat-label">
+                Avg Popularity
+            </div>
+
+            <div class="stat-value">
+                {{ avg_popularity }}
+            </div>
+        </div>
+
+    </div>
+
+    <div
+        class="
+            glass-card
+            roast-card
+        "
+    >
+
+        <div
+            style="
+                font-size:18px;
+                margin-bottom:20px;
+            "
+        >
+            🔥 AI Roast Mode
+        </div>
+
+        <div class="roast-text">
+            {{ roast }}
+        </div>
+
+    </div>
+```
+```html
+    <h2 class="section-title">
+        🎤 Top Artists
+    </h2>
+
+    <div class="grid">
+
+        {% for artist in top_artists %}
+
+        <div class="music-card">
+
+            <img
+                src="{{ artist.image }}"
+                alt="{{ artist.name }}"
+            >
+
+            <div
+                class="music-card-body"
+            >
+
+                <h3>
+                    {{ artist.name }}
+                </h3>
+
+                <p>
+                    Top Artist
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <h2 class="section-title">
+        🎵 Top Tracks
+    </h2>
+
+    <div class="grid">
+
+        {% for track in top_tracks %}
+
+        <div class="music-card">
+
+            <img
+                src="{{ track.image }}"
+                alt="{{ track.name }}"
+            >
+
+            <div
+                class="music-card-body"
+            >
+
+                <h3>
+                    {{ track.name }}
+                </h3>
+
+                <p>
+                    Favorite Track
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="button-area">
+
+        <a
+            href="/create-room"
+            class="main-btn green"
+        >
+            Compare With Friend 🎵
+        </a>
+
+        <button
+            onclick="window.print()"
+            class="main-btn purple"
+            style="
+                border:none;
+                cursor:pointer;
+            "
+        >
+            Download Wrapped Card 📸
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```
