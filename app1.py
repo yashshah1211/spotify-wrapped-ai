@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from dotenv import load_dotenv
+from starlette.middleware.sessions import SessionMiddleware
 
 from utils.spotify import fetch_user_data
 from utils.personality import generate_personality
@@ -15,6 +16,10 @@ import os
 load_dotenv()
 
 app = FastAPI()
+app.add_middleware(
+    SessionMiddleware,
+    secret_key="spotify_wrapped_secret"
+)
 
 templates = Jinja2Templates(
     directory="templates"
@@ -32,7 +37,7 @@ REDIRECT_URI = os.getenv(
     "REDIRECT_URI"
 )
 
-ACCESS_TOKEN = None
+
 ROOMS = {}
 
 
@@ -62,9 +67,12 @@ def login():
 
 
 @app.get("/callback")
-def callback(code: str):
+def callback(
+    code: str,
+    request: Request
+    ):
 
-    global ACCESS_TOKEN
+    
 
     token_url = (
         "https://accounts.spotify.com/api/token"
@@ -92,9 +100,11 @@ def callback(code: str):
 
     token_data = response.json()
 
-    ACCESS_TOKEN = token_data.get(
-        "access_token"
-    )
+    request.session[
+    "access_token"
+] = token_data.get(
+    "access_token"
+)
 
     return RedirectResponse(
         "/dashboard"
@@ -107,15 +117,19 @@ def dashboard(
     time_range: str = "medium_term"
 ):
 
-    global ACCESS_TOKEN
+    
 
-    if not ACCESS_TOKEN:
+    access_token = request.session.get(
+    "access_token"
+)
+
+    if not access_token:
         return RedirectResponse(
             "/login"
         )
 
     user = fetch_user_data(
-        ACCESS_TOKEN,
+    access_token,
         time_range
     )
 
@@ -184,22 +198,27 @@ def dashboard(
 # ==========================
 
 @app.get("/create-room")
-def create_room():
+def create_room(
+    request: Request
+):
 
-    global ACCESS_TOKEN
+    
     global ROOMS
+    access_token = request.session.get(
+    "access_token"
+)
 
-    if not ACCESS_TOKEN:
-        return RedirectResponse(
-            "/login"
-        )
+    if not access_token:
+     return RedirectResponse(
+        "/login"
+    )
 
     room_id = str(
         uuid.uuid4()
     )[:8]
 
     user_data = fetch_user_data(
-        ACCESS_TOKEN,
+        access_token,
         "long_term"
     )
 
